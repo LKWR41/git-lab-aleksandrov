@@ -1,0 +1,13 @@
+[
+  {
+    "title": "Иллюстрация и источники",
+    "tags": "Астрономия Источники",
+    "text": "!! Порядок планет\n\n[img alt=\"Схема Солнца и восьми планет\" [Солнце и восемь планет в порядке удаления от него|Схема планет]]\n\n//Рисунок 1. Порядок планет от Солнца. Размеры и расстояния показаны условно.//\n\n!! Источники\n\n* [[NASA Science — обзор Солнечной системы|https://science.nasa.gov/solar-system/solar-system-facts/]]\n* [[NASA — фотография Земли «Голубой мрамор»|https://www.nasa.gov/image-article/apollo-17-blue-marble/]]\n* [[TiddlyWiki — справочник по WikiText|https://tiddlywiki.com/#WikiText]]\n\nК заметке [[Планеты Солнечной системы]]."
+  },
+  {
+    "title": "Схема планет",
+    "type": "image/svg+xml",
+    "tags": "Астрономия",
+    "text": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"760\" height=\"136\" viewBox=\"0 0 760 136\"><rect width=\"760\" height=\"136\" rx=\"14\" fill=\"#121e35\"/><path d=\"M75 55H735\" fill=\"none\" stroke=\"#596b86\" stroke-width=\"1\" stroke-dasharray=\"3 5\"/><g fill=\"#f3f5fa\" font-family=\"Arial,sans-serif\" font-size=\"15\" text-anchor=\"middle\"><g transform=\"translate(48 0)\"><circle cy=\"55\" r=\"25\" fill=\"#ffbc54\"/><text y=\"107\">Солнце</text></g><g transform=\"translate(131 0)\"><circle cy=\"55\" r=\"5\" fill=\"#a89c95\"/><text y=\"107\">Меркурий</text></g><g transform=\"translate(214 0)\"><circle cy=\"55\" r=\"8\" fill=\"#e7ad66\"/><text y=\"107\">Венера</text></g><g transform=\"translate(297 0)\"><circle cy=\"55\" r=\"9\" fill=\"#4a9ee8\"/><text y=\"107\">Земля</text></g><g transform=\"translate(380 0)\"><circle cy=\"55\" r=\"7\" fill=\"#e48265\"/><text y=\"107\">Марс</text></g><g transform=\"translate(463 0)\"><circle cy=\"55\" r=\"19\" fill=\"#e8bc9c\"/><text y=\"107\">Юпитер</text></g><g transform=\"translate(546 0)\"><circle cy=\"55\" r=\"15\" fill=\"#e2cb94\"/><ellipse cy=\"55\" rx=\"25\" ry=\"6\" fill=\"none\" stroke=\"#f6e5bb\" stroke-width=\"2\" transform=\"rotate(-17 0 55)\"/><text y=\"107\">Сатурн</text></g><g transform=\"translate(629 0)\"><circle cy=\"55\" r=\"12\" fill=\"#87d9d9\"/><text y=\"107\">Уран</text></g><g transform=\"translate(712 0)\"><circle cy=\"55\" r=\"11\" fill=\"#648ce9\"/><text y=\"107\">Нептун</text></g></g></svg>"
+  }
+]
