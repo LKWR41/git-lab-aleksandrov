@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лабораторная работа № 8. Основы языка разметки Markdown</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f3f6fa; color: #17283e; font: 1rem/1.6 "Segoe UI", system-ui, sans-serif; }
+  main { width: min(57rem, 100%); margin: 0 auto; padding: clamp(1.25rem, 5vw, 3.75rem); background: white; }
+  h1, h2 { line-height: 1.18; text-wrap: balance; }
+  h1 { font-size: clamp(1.9rem, 5vw, 3rem); margin: 0; }
+  h2 { margin: 2rem 0 .7rem; font-size: 1.4rem; }
+  h1 + h2 { color: #455d75; margin: .85rem 0 1.6rem; font-size: 1.08rem; }
+  p { margin: .65rem 0 1rem; }
+  a { color: #124e93; text-underline-offset: .15em; }
+  li { margin-block: .2rem; }
+  pre { margin: 1rem 0; padding: 1rem; overflow-x: auto; border: 1px solid #dce5ef; border-radius: .55rem; background: #f3f6fa; tab-size: 4; }
+  code { font: .9em/1.55 Consolas, monospace; background: #edf2f8; padding: .08em .23em; border-radius: .2em; }
+  pre code { padding: 0; background: none; }
+  figure { margin: 1.25rem 0; }
+  img { display: block; width: 100%; height: auto; border-radius: .65rem; }
+  figcaption { margin-top: .5rem; color: #455d75; font-size: .92em; font-style: italic; }
+  blockquote { margin: 1rem 0; background: #eef4fa; border-inline-start: .25rem solid #527398; padding: .6rem 1rem; }
+  blockquote p { margin: 0; }
+  hr { border: 0; border-top: 1px solid #cbd9e6; margin: 1.1rem 0; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: .58rem .7rem; border: 1px solid #d4dfeb; text-align: left; vertical-align: top; }
+  th { background: #eaf1f8; }
+  tr:nth-child(even) { background: #f7f9fc; }
+  .center { text-align: center; }
+  .task-list { padding-inline-start: 0; list-style: none; }
+  .task-list input { margin-inline-end: .55rem; accent-color: #145a9b; }
+  math[display="block"] { margin: 1rem auto; font-size: 1.16em; }
+  .footnotes { color: #455d75; font-size: .92em; }
+  .signature { margin-top: 1.6rem; font-weight: 600; }
+  @media print { main { padding: 0; } h2 { break-after: avoid; } figure, pre, table { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Лабораторная работа № 8. Основы языка разметки Markdown</h1>
+<h2>Александров Иван · ФМ-12-26</h2>
+<p><strong>Тема</strong> — алгоритмы сортировки на Python.<br />
+<strong>Цель работы</strong> — освоить синтаксис Markdown и оформить связанный текст в двух документах.</p>
+<h2 id="форматирование-текста-и-код">Форматирование текста и код</h2>
+<p><strong>Сортировка</strong> упорядочивает элементы по выбранному признаку. Например, числа можно расположить <em>по возрастанию</em>. <strong><em>Стабильная сортировка</em></strong> сохраняет исходный порядок элементов с одинаковым ключом.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> В примерах ниже порядок <del>по убыванию</del> заменён порядком по возрастанию.</p>
+<p>Встроенный код <code>sorted([4, 2, 3])</code> возвращает новый список <code>[2, 3, 4]</code>. Учебная реализация пузырьковой сортировки показывает, как получить тот же результат с помощью сравнений соседних элементов.</p>
+<div class="sourceCode"><pre class="sourceCode python"><code class="sourceCode python">def bubble_sort(values):
+    result = list(values)
+    for end in range(len(result) - 1, 0, -1):
+        swapped = False
+        for i in range(end):
+            if result[i] &gt; result[i + 1]:
+                result[i], result[i + 1] = result[i + 1], result[i]
+                swapped = True
+        if not swapped:
+            break
+    return result
+
+
+assert bubble_sort([4, 2, 3]) == [2, 3, 4]</code></pre></div>
+<h2 id="списки">Списки</h2>
+<p>Что проверять у алгоритма сортировки</p>
+<ul>
+<li>Упорядоченность результата.</li>
+<li>Сохранение числа элементов.</li>
+<li>Корректную обработку повторов.</li>
+<li>Поведение на пустом списке.</li>
+</ul>
+<p>Порядок проверки программы</p>
+<ol type="1">
+<li>Подготовить входные данные.</li>
+<li>Записать ожидаемый результат.</li>
+<li>Запустить алгоритм на нескольких наборах.
+<ul>
+<li>Уже отсортированный список <code>[1, 2, 3]</code>.</li>
+<li>Список с повторами <code>[3, 1, 3]</code>.</li>
+</ul>
+</li>
+<li>Сравнить результаты с ожидаемыми.</li>
+<li>Проверить, что исходный список сохранился.</li>
+</ol>
+<h2 id="ссылки-и-изображения">Ссылки и изображения</h2>
+<ul>
+<li><a href="https://docs.python.org/3/howto/sorting.html">Руководство Python по сортировке</a></li>
+<li><a href="https://xlinux.nist.gov/dads/HTML/bubblesort.html">Описание пузырьковой сортировки в словаре NIST</a></li>
+<li><a href="sorting-practice.html">Дополнительный документ «Практикум по сортировке»</a></li>
+</ul>
+<figure>
+<img src="bubble-sort.png" width="920" height="350" alt="Схема прохода пузырьковой сортировки. Из списка [4, 2, 3] после обмена первой пары получается [2, 4, 3], а после обмена второй — [2, 3, 4]." />
+<figcaption>На схеме показан один проход. Наибольшее число 4 переместилось в конец списка.</figcaption>
+</figure>
+<h2 id="блок-цитаты">Блок цитаты</h2>
+<blockquote>
+<p>После каждого полного прохода пузырьковой сортировки наибольший элемент ещё не упорядоченной части занимает своё место.</p>
+</blockquote>
+<h2 id="таблица-и-разделители">Таблица и разделители</h2>
+<p>В таблице приведены оценки времени для пузырьковой сортировки с досрочным выходом, обычной сортировки вставками и сортировки слиянием.</p>
+<hr />
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th scope="col">Алгоритм</th><th scope="col" class="center">Лучший случай</th><th scope="col" class="center">Худший случай</th><th scope="col">Стабильность</th></tr>
+</thead>
+<tbody>
+<tr><td>Пузырьковая сортировка</td><td class="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></math></td><td class="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></math></td><td>Да</td></tr>
+<tr><td>Сортировка вставками</td><td class="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></math></td><td class="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></math></td><td>Да</td></tr>
+<tr><td>Сортировка слиянием</td><td class="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mspace width="0.15em"/><mi mathvariant="normal">log</mi><mo>&#8289;</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></math></td><td class="center"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mspace width="0.15em"/><mi mathvariant="normal">log</mi><mo>&#8289;</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></math></td><td>Да, если при равенстве первым берут элемент из левой части</td></tr>
+</tbody>
+</table>
+</div>
+<hr />
+<h2 id="расширенные-возможности">Расширенные возможности</h2>
+<p>🧪 <strong>Проверка реализации</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" checked />Сравнить результат с <code>sorted()</code>.</label></li>
+<li><label><input type="checkbox" checked />Проверить пустой список и повторы.</label></li>
+</ul>
+<p>В худшем случае ни один проход не завершится досрочно. Для списка длины <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math> число сравнений равно</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></munderover><mi>k</mi><mo>=</mo><mfrac><mrow><mi>n</mi><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><mn>2</mn></mfrac><mo>.</mo></mrow></math>
+<p>При <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo>=</mo><mn>4</mn></mrow></math> алгоритм выполнит не более шести сравнений.</p>
+<h2 id="вывод">Вывод</h2>
+<p>В ходе работы я применил заголовки, форматирование текста, списки, ссылки, изображение, цитату, код и таблицу. Формула показала, как растёт число сравнений пузырьковой сортировки, а второй документ дополнил разбор примерами для проверки.</p>
+<section id="footnotes" class="footnotes" role="doc-endnotes" aria-label="Сноски">
+<hr />
+<ol>
+<li id="fn1"><p>Например, после стабильной сортировки по оценке две записи с оценкой 5 сохранят взаимный порядок, в котором они стояли в исходном списке. <a href="#fnref1" role="doc-backlink" aria-label="Вернуться к тексту">↩</a></p></li>
+</ol>
+</section>
+<p class="signature">Работу выполнил: Александров Иван</p>
+</main>
+</body>
+</html>
