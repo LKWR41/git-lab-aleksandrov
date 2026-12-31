@@ -18,3 +18,9 @@ y = math.exp(2*x) + 9.7**c
 print("a =", a)
 print("c =", c)
 print("y =", y)
+
+x, y, z = 17.22, 6.33, 3.25
+a = 5 * math.atan(x) - 0.25 * math.atan(y)
+b = x + 3 * abs(x - y) + x**2 / abs(x - y)**z + x**2
+print("a =", a)
+print("b =", b)
